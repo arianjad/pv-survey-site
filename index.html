@@ -416,10 +416,10 @@ dialog dd{margin:0;overflow-wrap:anywhere}
    <h1>PV Candidate Survey</h1>
    <span class="iso">Diatomic &amp; polyatomic NSD-PV</span>
   </div>
-  <p class="tagline">We survey open-shell molecules and singly charged ions whose rotational and hyperfine intervals nearly match, bringing opposite-parity levels together at low magnetic field for nuclear-spin-dependent parity-violation measurements.</p>
+  <p class="tagline">We survey open-shell molecules and singly charged ions whose rotational and hyperfine intervals nearly match, so opposite-parity levels cross at low magnetic field for nuclear-spin-dependent parity-violation (NSD-PV) measurements.</p>
  </div>
  <div class="top-act">
-  <button type="button" id="railbtn" aria-expanded="true" title="Show or hide the filter rail">« Filters</button>
+  <button type="button" id="railbtn" aria-expanded="true" title="Show or hide filters">« Filters</button>
   <button type="button" id="guidebtn" title="How to read the table, plots, and candidate cards">? Guide</button>
   <button type="button" id="theme" title="Cycle light / dark / system theme"></button>
  </div>
@@ -438,8 +438,8 @@ dialog dd{margin:0;overflow-wrap:anywhere}
     <div class="s2chips" id="s2"></div>
    </div>
    <div class="fchecks-col">
-    <label title="Keep one representative isotopologue per molecule: the smallest δmin score under the active Rank ± by criterion (ties break by smaller |δmin|, then natural abundance)."><input type="checkbox" id="one" checked>One isotopologue per molecule</label>
-    <label title="Show only candidates with an effective-Hamiltonian (heff) model, which include crossings, level diagrams, and Zeeman maps in the detail card."><input type="checkbox" id="hplot">Has level plots <span id="hplotn" class="iso"></span></label>
+    <label title="Keep one isotopologue per molecule: the lowest δmin score under the active Rank ± by setting (ties go to smaller |δmin|, then higher natural abundance)."><input type="checkbox" id="one" checked>One isotopologue per molecule</label>
+    <label title="Show only candidates with an effective-Hamiltonian (heff) model (crossings, energy-level diagrams, and Zeeman maps in the detail card)."><input type="checkbox" id="hplot">Has level plots <span id="hplotn" class="iso"></span></label>
     <label title="Include polyatomic analogues (linear, C3v K = 0, planar C2v, bent ML2, and Cs molecules) with screening gaps from rotational constants and b_F. The 2Σ? and diatomic term filters do not apply to them."><input type="checkbox" id="poly">Polyatomic analogues <span id="polyn" class="iso"></span></label>
    </div>
   </div>
@@ -478,7 +478,7 @@ dialog dd{margin:0;overflow-wrap:anywhere}
   <details class="facc" id="acc-xs">
    <summary><span class="slbl">Listed-crossing rule</span><span class="abdg" id="bdg-xs">≤50 mT</span></summary>
    <div class="facc-in fgrid">
-    <div class="hint full">Lists the top X crossings below the cut ranked by max(B<sub>c</sub>, B<sub>0</sub>)/(|O|/I), plus the strongest backup crossing above the cut.</div>
+    <div class="hint full">Lists the top X crossings below the cut ranked by max(B<sub>c</sub>, B<sub>0</sub>)/(|O|/I), plus the largest-|O|/I backup crossing above the cut.</div>
     <label>Top X<input id="xtop" class="num" type="number" min="0" step="1" value="3"></label>
     <label>Cut (mT)<input id="xcut" class="num" type="number" min="0" max="200" step="10" value="50"></label>
     <label class="full" title="Practical field floor B_0 (mT) in max(B_c, B_0)/(|O|/I) for listed crossings and figures of merit. Set to 0 for no floor.">Field floor B<sub>0</sub> (mT)<input id="xb0" class="num" type="number" min="0" max="50" step="1" value="5"></label>
@@ -499,7 +499,7 @@ dialog dd{margin:0;overflow-wrap:anywhere}
   <div class="rail-ft">
    <button type="button" id="reset">Reset all filters</button>
   </div>
-  <div class="hint" style="padding:2px 2px 0"><a href="#methods">Methods</a> · Built from 9631a0b, 2026-11-30.</div>
+  <div class="hint" style="padding:2px 2px 0"><a href="#methods">Methods</a> · Built from cc7e603, 2026-11-30.</div>
  </div>
 </aside>
 
@@ -507,15 +507,15 @@ dialog dd{margin:0;overflow-wrap:anywhere}
  <div class="presetbar" id="presets" role="toolbar" aria-label="Quick filters and layout">
   <div class="preset-grp">
    <span class="plbl">Quick filters:</span>
-   <button type="button" class="preset" data-preset="shortlist" data-latch="bc50" aria-pressed="false" title="Latch: require a converged crossing with B_c ≤ 50 mT (composes with other top pills)">≤50 mT</button>
-   <button type="button" class="preset" data-latch="meas" aria-pressed="false" title="Latch: require measured or measured-parent scaled b_F (composes with CC as Measured OR CC)">Measured</button>
-   <button type="button" class="preset" data-latch="cc" aria-pressed="false" title="Latch: require our coupled-cluster b_F (composes with Measured as Measured OR CC)">CC</button>
+   <button type="button" class="preset" data-preset="shortlist" data-latch="bc50" aria-pressed="false" title="Require a converged crossing with B_c ≤ 50 mT (combines with other quick filters)">≤50 mT</button>
+   <button type="button" class="preset" data-latch="meas" aria-pressed="false" title="Require measured b_F or b_F scaled from a measured isotopologue (combining with CC shows Measured or CC)">Measured</button>
+   <button type="button" class="preset" data-latch="cc" aria-pressed="false" title="Require coupled-cluster b_F from this work (combining with Measured shows Measured or CC)">CC</button>
    <span class="pill-sep" aria-hidden="true"></span>
-   <button type="button" class="preset" data-latch="ion" aria-pressed="false" title="Latch: singly charged ions (+1) only; click again for all charges">Ions (+1)</button>
-   <button type="button" class="preset" data-latch="neu" aria-pressed="false" title="Latch: neutral molecules (0) only; click again for all charges">Neutrals (0)</button>
-   <button type="button" class="preset" data-latch="twospin" aria-pressed="false" title="Latch: two-spin effective-Hamiltonian models (carrier + ligand nuclear spin)">Two-Spin</button>
-   <button type="button" class="preset" id="polypill" aria-pressed="false" title="Toggle polyatomic analogues on or off">+ Polyatomic</button>
-   <button type="button" class="pill-rst" id="pillreset" title="Clear all latched quick filters and restore default ²Σ sidebar filters">Reset</button>
+   <button type="button" class="preset" data-latch="ion" aria-pressed="false" title="Show singly charged ions (+1) only; click again for all charges">Ions (+1)</button>
+   <button type="button" class="preset" data-latch="neu" aria-pressed="false" title="Show neutral molecules (0) only; click again for all charges">Neutrals (0)</button>
+   <button type="button" class="preset" data-latch="twospin" aria-pressed="false" title="Show only two-spin effective-Hamiltonian models (carrier + ligand nuclear spin)">Two-Spin</button>
+   <button type="button" class="preset" id="polypill" aria-pressed="false" title="Show or hide polyatomic analogues">+ Polyatomic</button>
+   <button type="button" class="pill-rst" id="pillreset" title="Clear all quick filters and restore default ²Σ sidebar filters">Reset</button>
   </div>
   <div class="seg" id="viewseg" role="group" aria-label="Workspace view">
    <button type="button" data-view="split" class="active" title="Show scatter plot and candidate table together">Split</button>
@@ -581,8 +581,8 @@ dialog dd{margin:0;overflow-wrap:anywhere}
      </div>
     </div>
     <div class="tbar-r">
-     <label class="tb-ctl" id="showsrcw" style="cursor:pointer" title="Toggle compact source / level-of-theory tags directly beside each constant in its column (2B, (I+½)|b_F|, W_A, and heff constants)."><input type="checkbox" id="showsrc"> Show sources</label>
-     <label class="tb-ctl" id="usortw" title="How δ0, δmin, B_c, and listed crossings rank, and which isotopologue represents each molecule when One isotopologue per molecule is ticked. Never alters displayed X ± σ values. W_A sorts by |W_A|.">Rank ± by
+     <label class="tb-ctl" id="showsrcw" style="cursor:pointer" title="Show compact source tags beside each constant in its column (2B, (I+½)|b_F|, W_A, and heff constants)."><input type="checkbox" id="showsrc"> Show sources</label>
+     <label class="tb-ctl" id="usortw" title="How δ0, δmin, B_c, and listed crossings rank, and which isotopologue represents each molecule when One isotopologue per molecule is ticked. Does not change displayed X ± σ values. W_A sorts by |W_A|.">Rank ± by
       <select id="usort">
        <option value="rms" selected>RMS √(X²+σ²)</option>
        <option value="q90">90% upper (Q90)</option>
@@ -619,7 +619,7 @@ dialog dd{margin:0;overflow-wrap:anywhere}
      <div class="pvwrap"><table><thead id="pvrh"></thead><tbody id="pvrb"></tbody></table></div>
     </div>
     <div id="pv-pairs-pane" hidden>
-     <p class="pvcap"><b>Dual-carrier-isotope pairs:</b> two isotopologues with different carrier isotopes sharing one molecular geometry and one W<sub>A</sub>. Ratio = (|O|/I)<sub>a</sub> / (|O|/I)<sub>b</sub> at their lowest strong crossings; robust indicates that every b<sub>F</sub> ± 1σ variant of both partners retains a strong crossing below 200 mT.</p>
+     <p class="pvcap"><b>Dual-carrier-isotope pairs:</b> two isotopologues with different carrier isotopes sharing one molecular geometry and one W<sub>A</sub>. Ratio = (|O|/I)<sub>a</sub> / (|O|/I)<sub>b</sub> at their lowest strong crossings; robust means every b<sub>F</sub> ± 1σ variant of both partners keeps a strong crossing below 200 mT.</p>
      <div class="pvwrap"><table><thead id="pvph"></thead><tbody id="pvpb"></tbody></table></div>
     </div>
    </section>
@@ -631,14 +631,15 @@ dialog dd{margin:0;overflow-wrap:anywhere}
 
 <section id="methods">
 <h2>Methods</h2>
-<p><b>Constants.</b> Each rotational constant B and Fermi-contact constant b<sub>F</sub> lists its source and level of theory: measured; scaled from a measured or calculated isotopologue of the same molecule; calculated in the literature; our coupled cluster (CC); our DFT; or our estimate. Scaling between isotopologues (by reduced mass for B and nuclear g-factor for b<sub>F</sub>) preserves the parent accuracy, so a value scaled from a calculation counts as a calculation. Estimates either rescale a related molecule of the same charge or start from atomic radii and the free-ion contact interaction. When several values exist, we take the most direct source: measured first, estimated last.</p>
-<p><b>DFT.</b> We run ORCA 6.1.1 with all-electron scalar-relativistic Hamiltonians. An unrestricted Kohn–Sham bond-length scan gives r<sub>e</sub> and B<sub>e</sub>; at r<sub>e</sub>, an X2C calculation (decontracted x2c-TZVPall-s basis, finite nucleus, picture-change corrected) yields b<sub>F</sub> and c, and a DKH2 g-tensor calculation gives Δg<sub>⊥</sub>, from which γ = −2BΔg<sub>⊥</sub> via the Curl relation. We select the functional for each molecular class (B3LYP, PBE0 with 40% exact exchange, or BP86) by benchmarking against measured molecules. The class RMS error sets the b<sub>F</sub> uncertainty (25% outside benchmarked classes), with a 20% floor in gap uncertainties. Because x2c basis sets stop at Rn, we use Dyall's uncontracted all-electron v3z basis for Ra, Ac, and Th.</p>
-<p><b>Coupled cluster.</b> For high-priority candidates, we compute relativistic coupled-cluster (CCSD(T)) spectroscopic constants using four-component Dirac–Coulomb finite-field calculations in DIRAC 26.1 (uncontracted Dyall bases) and the relativistic coupled-cluster code <code>rcc</code>. Finite-field energy differences along and across the molecular axis give A<sub>∥</sub> and A<sub>⊥</sub>, yielding c = A<sub>∥</sub> − A<sub>⊥</sub> and b<sub>F</sub> = A<sub>∥</sub> − 2c/3 (and analogously ligand hyperfine constants b<sub>F,L</sub>, c<sub>L</sub>), calibrated against measured isoelectronic or atomic anchors at the same level of theory (such as <sup>113</sup>Cd<sup>+</sup>, Cu, and Zn halides; the ZnCl-against-Cu benchmark sets a ~3% anchor-transfer uncertainty on b<sub>F</sub>, and first-pass v2z Ga-halide runs with DFT c that missed by 9–10% are omitted) and vibrationally averaged over v = 0 where computed. Rotational constants B<sub>0</sub> come from coupled-cluster potential-energy scans or measured and literature bond lengths where better ranked (for example, Borschevsky et al., Phys. Rev. A 86, 050501(R) (2012), combined with our CCSD(T) α<sub>e</sub> for InF<sup>+</sup>); spin–rotation constants γ come from the finite-field g-tensor via Curl's relation γ = −2B(g<sub>⊥</sub> − 2), and nuclear electric quadrupole couplings eQq<sub>0</sub> from finite-field electric-field gradients (or benchmark-calibrated Dirac–Hartree–Fock gradients for light main-group nuclei). Uncertainties combine basis, correlation, geometry, anchor-transfer, and reference-measurement items in quadrature; per-constant citations and error budgets appear in each candidate card. Current coverage from tabulated provenance (14 diatomic species): DIRAC 26.1 (7: CuAl<sup>+</sup>, GaBr<sup>+</sup>, GaCl<sup>+</sup>, HfS<sup>+</sup>, InBr<sup>+</sup>, InCl<sup>+</sup>, InF<sup>+</sup>) and <code>rcc</code> (7: HgF, KCs<sup>+</sup>, KRb<sup>+</sup>, NaCs<sup>+</sup>, NaK<sup>+</sup>, NaRb<sup>+</sup>, RbCs<sup>+</sup>). Whenever a coupled-cluster value is available, matching gaps and effective-Hamiltonian models use it instead of DFT, while both appear in the full table.</p>
-<p><b>Estimates.</b> When neither measurement nor calculation exists, we estimate the bond length from related molecules of the same charge using covalent radii (Pyykkö–Atsumi), or from atomic radii alone when no analogue is known. For b<sub>F</sub>, we scale the Fermi-contact interaction of a related molecule or free ion to the target nucleus. Leave-one-out tests on known molecules set the uncertainties, with a 50% floor on estimated b<sub>F</sub> in gap calculations.</p>
-<p><b>Anapole constant (W<sub>A</sub>).</b> We report W<sub>A</sub> (Hz) on the spin-carrier nucleus without folding it into a hidden score: (1) four-component relativistic calculations from the literature, plus raw two-component ZORA values from Isaev &amp; Berger (J. Mol. Spectrosc. 300, 26 (2014), 25% uncertainty) where no four-component value exists (their hyperfine-rescaled ZORA values are omitted because d<sub>σ</sub> dipolar mixing and p<sub>1/2</sub> spin–orbit coupling break single-s–p proportionality); (2) our four-component Dirac–Coulomb CCSD(T) finite-field calculations in DIRAC 26.1 (3 species: CuAl<sup>+</sup>, HfS<sup>+</sup>, InF<sup>+</sup>); (3) isotopologue scaling via the relativistic nuclear-size factor R(A, Z); and (4) for remaining <sup>2</sup>Σ candidates, isovalent Z<sup>2</sup> R(A, Z) column scaling within core-contraction sub-blocks (~21% LOO RMS) and same-carrier ligand-group transfer (~27% LOO RMS), followed by Kozlov's semiempirical hyperfine relation from b<sub>F</sub> and c (Sov. Phys. JETP 62, 1114 (1985), median calibration 0.86, ~32% LOO RMS), excluded for heavy 6p<sub>1/2</sub> carriers (Z ≥ 81) and transition-metal bonds to second-row or heavier atoms.</p>
-<p><b>Uncertainties and ranking.</b> Zero-field matching gaps δ<sub>0</sub> and δ<sub>min</sub> propagate B and b<sub>F</sub> errors to first order: σ² = [2(N+1)σ<sub>B</sub>]² + [(Δ<sub>hf</sub>/|b<sub>F</sub>|)σ<sub>bF</sub>]² (with effective carrier hyperfine interval Δ<sub>hf</sub> = (I+½)|b<sub>F</sub>| at zero order for <sup>2</sup>Σ, adding γ and ligand b<sub>F,L</sub> on two-spin models in quadrature on heff rows). We use published uncertainties where stated; measured values (and isotopologues scaled from them) without a stated error count as exact, while other values default to 5% on B and 20% on b<sub>F</sub> (subject to the DFT and estimate floors above). Non-heff uncertainties leave out c, γ, and model error. When σ(δ<sub>min</sub>) exceeds 2B, the matching N itself is uncertain and ± indicates scale only. Crossing-field uncertainty σ(B<sub>c</sub>) is propagated to first order at each crossing via the Hellmann–Feynman theorem (assuming independent parameter errors; exact to eigensolver precision in the model's rotational basis for simple crossings): σ(B<sub>c</sub>) = √[∑<sub>k</sub> ((⟨a|∂H/∂θ<sub>k</sub>|a⟩ − ⟨b|∂H/∂θ<sub>k</sub>|b⟩) σ<sub>k</sub>)²] / |⟨a|∂H/∂B|a⟩ − ⟨b|∂H/∂B|b⟩|, summed over all Hamiltonian constants θ<sub>k</sub> (B, D, γ, b<sub>F</sub>, c, eQq<sub>0</sub>, and ligand hyperfine/quadrupole terms on two-spin models) using the exact crossing eigenstates |a⟩, |b⟩ without finite differences or eigenstate tracking. Where no Hellmann–Feynman sidecar entry is present, the page falls back to the zero-field gap uncertainty divided by slope (badged <code>σ(δ)/slope</code>). Once σ(B<sub>c</sub>) &gt; B<sub>c</sub> (or σ(δ) &gt; 2B), nonlinear branch curvature and the B ≥ 0 boundary enter: any ± larger than its central value is tinted <span class="noisy">amber</span>, and crossings with σ(B<sub>c</sub>) &gt; B<sub>c</sub> also carry a <code>local 1σ</code> badge marking local first-order Hellmann–Feynman sensitivity, not crossing probability. The <i>Rank ± by</i> control (in the table bar and directly inside uncertain column headers) orders δ<sub>0</sub>, δ<sub>min</sub>, B<sub>c</sub>, and listed crossings by √(X² + σ²) (default), the 90th percentile of |X + σz| (Q90, folded-normal model on the tabulated σ), |X| + σ, |X|, or σ alone, and selects the representative isotopologue under “One isotopologue per molecule” (on δ<sub>min</sub>). Ranking changes row order and representative selection only, never displayed values.</p>
-<p><b>Polyatomic analogues.</b> Ticking <i>Polyatomic analogues</i> adds polyatomic ligands paired with diatomic spin carriers. Bond lengths follow measured ionic offsets from the parent fluoride or literature values, except bent HgOH (literature DFT) and InOH<sup>+</sup>, LuNH<sub>2</sub><sup>+</sup>, and LuBH<sub>2</sub><sup>+</sup> (and deuterated forms), which use our DFT minima. Linear and C<sub>3v</sub> (K = 0 only; |K| = 1 pairs anticross at zero field) species use δ<sub>N</sub> = 2B(N+1) − (I+½)|b<sub>F</sub>|, whereas asymmetric tops use rigid-rotor intervals from A, B, and C: N<sub>0N</sub> → (N+1)<sub>0,N+1</sub> along a, (N+1)<sub>1,N+1</sub> along b (bent ML<sub>2</sub>: 0<sub>00</sub> ↔ 1<sub>11</sub> at A + C), and (N+1)<sub>1,N</sub> along c, with the molecular axis n pointing from carrier to bonded ligand atom. Hyperfine constants b<sub>F</sub> come from measurement where available (<sup>171,173</sup>YbOH, <sup>87</sup>SrCCH, and their OD/CCD isotopologues), our anchor-calibrated coupled cluster or scaled DFT (20% floor, 40% if spin-contaminated) for ground-state-checked species, or the parent diatomic (estimated, 50% floor; recalibrated CC 20360 ± 916 MHz for HgF). Rotational constants carry 5% uncertainty. P<sub>1GHz</sub> is the matching probability summed over N that |δ<sub>N</sub>| ≤ 1 GHz (a zero-field screening number, distinct from a magnetic-field crossing probability). The Gate column reports the EOM-CCSD ground-state check and gap to the lowest competing state (gaps below 0.4 eV are marked uncertain; methyl species inherit their OH/NH/CH stand-in gate). Two dedicated table views (<i>Ranked heff</i> for exact Zeeman scans against the parent diatomic, including E<sub>z</sub> + B methyl-spin checks, and <i>Dual-isotope pairs</i>) appear in the table bar when polyatomic analogues are enabled.</p>
-<p><b>Levels and crossings.</b> For <sup>2</sup>Σ candidates with sufficient constants, we diagonalize the effective Hamiltonian (Hund's case (b) basis |N G F M<sub>F</sub>⟩ including γ, b<sub>F</sub>, c, eQq<sub>0</sub>, and ligand hyperfine/quadrupole terms on two-spin models) up to 200 mT. Level plots and crossing lists keep only opposite-parity, same-M<sub>F</sub> pairs with angular factor |⟨a|n·(I×S)|b⟩|/I &gt; 0.02. The rotational basis runs to N = 11 for one-spin models and N = 3–12 for two-spin models depending on nuclear spins (e.g. N = 12 for InBr<sup>+</sup>; each candidate card prints its model's exact N<sub>max</sub>); crossings shifting by more than 1 G at N<sub>max</sub> + 2 are excluded from B<sub>c</sub>. Each crossing is assigned to every N ↔ N+1 block carrying at least 20% of |⟨a|O|b⟩|. Among ticked N pairs, the page lists the top X crossings below the field cut with smallest max(B<sub>c</sub>, B<sub>0</sub>)/(|O|/I) (defaults X = 3, cut = 50 mT, B<sub>0</sub> = 5 mT), plus the strongest backup crossing between the cut and 100 mT (or 100–200 mT). The first listed crossing defines the headline B<sub>c</sub>, weak matrix element |W<sub>A</sub>|·|O|/I (up to |κ<sub>A</sub>|), and figures of merit max(B<sub>c</sub>, B<sub>0</sub>)/(|W<sub>A</sub>|·|O|/I) and max(B<sub>c</sub>, B<sub>0</sub>)/(|O|/I).</p>
+<p><b>Constants.</b> Each rotational constant B and Fermi-contact constant b<sub>F</sub> lists its source and level of theory: measured; scaled from a measured or calculated isotopologue of the same molecule; calculated in the literature; our coupled-cluster (CC) calculation; our DFT calculation; or our estimate. Scaling between isotopologues (by reduced mass for B and nuclear g-factor for b<sub>F</sub>) preserves the parent accuracy, so a value scaled from a calculation counts as a calculation. Estimates either rescale a related molecule of the same charge or start from atomic radii and the free-ion contact interaction. When several values exist, we take the most direct source: measured first, estimated last.</p>
+<p><b>DFT.</b> We run ORCA 6.1.1 with all-electron scalar-relativistic Hamiltonians. An unrestricted Kohn–Sham bond-length scan gives r<sub>e</sub> and B<sub>e</sub>. At r<sub>e</sub>, an X2C calculation (decontracted x2c-TZVPall-s basis, finite nucleus, picture-change corrected) gives b<sub>F</sub> and c, and a DKH2 g-tensor calculation gives Δg<sub>⊥</sub>, from which we obtain γ = −2BΔg<sub>⊥</sub> via Curl's relation. We select the functional for each molecular class (B3LYP, PBE0 with 40% exact exchange, or BP86) by benchmarking against measured molecules. We calibrate b<sub>F</sub> uncertainties empirically in three strata: 20% for clean localized valence-s<sub>σ</sub> <sup>2</sup>Σ states, 40% for metal–metal dimers, unrefined UKS runs on groups 6–10 and 13–14, or spin-contaminated runs (|⟨S²⟩ − S(S+1)| ≥ 0.05), and 50% for non-Σ states or pure spin-polarization carriers (H and groups 15–17), with a 20% floor in gap uncertainties. Because x2c basis sets stop at Rn, we use Dyall's uncontracted all-electron v3z basis for Ra, Ac, and Th.</p>
+<p><b>Coupled cluster.</b> For high-priority candidates, we compute relativistic coupled-cluster (CCSD(T)) constants with four-component Dirac–Coulomb finite-field calculations in DIRAC 26.1 (uncontracted Dyall bases) and the relativistic coupled-cluster code <code>rcc</code>. Finite-field energy differences along and across the molecular axis give A<sub>∥</sub> and A<sub>⊥</sub>, from which c = A<sub>∥</sub> − A<sub>⊥</sub> and b<sub>F</sub> = A<sub>∥</sub> − 2c/3 (and the same for ligand constants b<sub>F,L</sub> and c<sub>L</sub>). We calibrate b<sub>F</sub> against measured atomic or isoelectronic anchors at the same level of theory (such as <sup>113</sup>Cd<sup>+</sup>, Cu, and Zn halides) and include v = 0 vibrational averaging where computed. Benchmarking ZnCl against Cu sets a ~3% anchor-transfer uncertainty on b<sub>F</sub>; we omit first-pass v2z Ga-halide runs that used DFT c and missed by 9–10%. Rotational constants B<sub>0</sub> come from coupled-cluster potential-energy scans, or from measured or literature bond lengths when better constrained (for example, Borschevsky et al., Phys. Rev. A 86, 050501(R) (2012), combined with our CCSD(T) α<sub>e</sub> for InF<sup>+</sup>). We obtain spin–rotation constants γ from the finite-field g-tensor via Curl's relation γ = −2B(g<sub>⊥</sub> − 2), and nuclear electric quadrupole couplings eQq<sub>0</sub> from finite-field electric-field gradients (or benchmark-calibrated Dirac–Hartree–Fock gradients for light main-group nuclei). Uncertainties combine basis, correlation, geometry, anchor-transfer, and reference errors in quadrature, with per-constant citations and error budgets in each candidate card. Currently tabulated (14 diatomic species): DIRAC 26.1 (7: CuAl<sup>+</sup>, GaBr<sup>+</sup>, GaCl<sup>+</sup>, HfS<sup>+</sup>, InBr<sup>+</sup>, InCl<sup>+</sup>, InF<sup>+</sup>) and <code>rcc</code> (7: HgF, KCs<sup>+</sup>, KRb<sup>+</sup>, NaCs<sup>+</sup>, NaK<sup>+</sup>, NaRb<sup>+</sup>, RbCs<sup>+</sup>). Where a coupled-cluster value exists, matching gaps and effective-Hamiltonian models use it instead of DFT, while both stay visible in the full table.</p>
+<p><b>Estimates.</b> When neither measurement nor calculation exists, we estimate the bond length from related molecules of the same charge using covalent radii (Pyykkö–Atsumi), or from atomic radii alone when no analogue is available. For b<sub>F</sub>, we scale the Fermi-contact interaction of a related molecule or free ion to the target nucleus. Leave-one-out tests on measured and calculated molecules set the uncertainties, with a 50% floor on estimated b<sub>F</sub> in gap calculations.</p>
+<p><b>Anapole constant (W<sub>A</sub>).</b> We report W<sub>A</sub> (Hz) on the spin-carrier nucleus directly rather than folding it into a hidden score. We take W<sub>A</sub> in priority order: (1) four-component relativistic calculations from the literature, or raw two-component ZORA values from Isaev &amp; Berger (J. Mol. Spectrosc. 300, 26 (2014); 25% uncertainty) where no four-component value exists (we omit their hyperfine-rescaled ZORA values because d<sub>σ</sub> dipolar mixing and p<sub>1/2</sub> spin–orbit coupling break simple s–p proportionality); (2) our four-component Dirac–Coulomb CCSD(T) finite-field calculations in DIRAC 26.1 (3 species: CuAl<sup>+</sup>, HfS<sup>+</sup>, InF<sup>+</sup>); (3) isotopologue scaling by the relativistic nuclear-size factor R(A, Z); and (4) empirical estimates for remaining <sup>2</sup>Σ candidates. Those estimates use isovalent Z<sup>2</sup> R(A, Z) column scaling within core-contraction sub-blocks (~21% leave-one-out RMS) and same-carrier ligand-group transfer (~27% RMS), followed by Kozlov's semiempirical hyperfine relation from b<sub>F</sub> and c (Sov. Phys. JETP 62, 1114 (1985); median calibration 0.86, ~32% RMS), which we exclude for heavy 6p<sub>1/2</sub> carriers (Z ≥ 81) and transition-metal bonds to second-row or heavier atoms.</p>
+<p><b>Uncertainties.</b> For zero-field matching gaps δ<sub>0</sub> and δ<sub>min</sub>, we propagate B and b<sub>F</sub> errors to first order: σ² = [2(N+1)σ<sub>B</sub>]² + [(Δ<sub>hf</sub>/|b<sub>F</sub>|)σ<sub>bF</sub>]², where Δ<sub>hf</sub> = (I+½)|b<sub>F</sub>| at zero order for <sup>2</sup>Σ; on heff rows we also add γ and, for two-spin models, ligand b<sub>F,L</sub> in quadrature. We use published uncertainties where stated; measured values (and isotopologues scaled from them) without a stated error count as exact, while other values default to 5% on B and 20% on b<sub>F</sub> (subject to the DFT and estimate floors above). Non-heff uncertainties omit c, γ, and model error, and whenever σ(δ<sub>min</sub>) exceeds 2B, the matching N itself is uncertain and the ± value sets the scale only. For each crossing, we propagate σ(B<sub>c</sub>) to first order via the Hellmann–Feynman theorem (assuming independent parameter errors; exact to eigensolver precision in the model's rotational basis for simple crossings): σ(B<sub>c</sub>) = √[∑<sub>k</sub> ((⟨a|∂H/∂θ<sub>k</sub>|a⟩ − ⟨b|∂H/∂θ<sub>k</sub>|b⟩) σ<sub>k</sub>)²] / |⟨a|∂H/∂B|a⟩ − ⟨b|∂H/∂B|b⟩|, summed over all Hamiltonian constants θ<sub>k</sub> (B, D, γ, b<sub>F</sub>, c, eQq<sub>0</sub>, and ligand hyperfine and quadrupole terms on two-spin models) using the exact crossing eigenstates |a⟩ and |b⟩, without finite differences or state tracking. Where no Hellmann–Feynman value is tabulated, we fall back to the zero-field gap uncertainty divided by slope (badged <code>σ(δ)/slope</code>).</p>
+<p><b>Ranking.</b> Once σ(B<sub>c</sub>) &gt; B<sub>c</sub> (or σ(δ) &gt; 2B), nonlinear branch curvature and the B ≥ 0 boundary enter. Any ± larger than its central value is tinted <span class="noisy">amber</span>, and crossings with σ(B<sub>c</sub>) &gt; B<sub>c</sub> also carry a <code>local 1σ</code> badge marking local first-order Hellmann–Feynman sensitivity, not crossing probability. The <i>Rank ± by</i> control (in the table bar and inside uncertain column headers) orders δ<sub>0</sub>, δ<sub>min</sub>, B<sub>c</sub>, and listed crossings by √(X² + σ²) (default), the 90th percentile of |X + σz| (Q90, folded-normal model on the tabulated σ), |X| + σ, |X|, or σ alone; it also chooses the representative isotopologue under “One isotopologue per molecule” (on δ<sub>min</sub>). Ranking changes only row order and the chosen isotopologue, never the displayed values.</p>
+<p><b>Polyatomic analogues.</b> Ticking <i>Polyatomic analogues</i> adds polyatomic molecules built by pairing the survey's spin carriers with polyatomic ligands. Bond lengths follow measured ionic offsets from the parent fluoride or literature values, except bent HgOH (literature DFT) and InOH<sup>+</sup>, LuNH<sub>2</sub><sup>+</sup>, and LuBH<sub>2</sub><sup>+</sup> (and deuterated forms), which use our DFT minima. Linear and C<sub>3v</sub> species (K = 0 only; |K| = 1 pairs anticross at zero field) use δ<sub>N</sub> = 2B(N+1) − (I+½)|b<sub>F</sub>|, whereas asymmetric tops use rigid-rotor intervals from A, B, and C: N<sub>0N</sub> → (N+1)<sub>0,N+1</sub> along a, (N+1)<sub>1,N+1</sub> along b (bent ML<sub>2</sub>: 0<sub>00</sub> ↔ 1<sub>11</sub> at A + C), and (N+1)<sub>1,N</sub> along c, with the molecular axis n pointing from carrier to bonded ligand atom. Hyperfine constants b<sub>F</sub> come from measurement where available (<sup>171,173</sup>YbOH, <sup>87</sup>SrCCH, and their OD/CCD isotopologues), our anchor-calibrated coupled cluster or scaled DFT (20% floor, 40% if spin-contaminated) for ground-state-checked species, or the parent diatomic (estimated, 50% floor; recalibrated CC 20360 ± 916 MHz for HgF). Rotational constants carry 5% uncertainty. P<sub>1GHz</sub> is the matching probability summed over N that |δ<sub>N</sub>| ≤ 1 GHz (a zero-field screening number, distinct from a magnetic-field crossing probability). The Gate column reports the EOM-CCSD ground-state check and gap to the lowest competing state (gaps below 0.4 eV are marked uncertain; methyl species inherit the analogous OH/NH/CH gate). Enabling polyatomic analogues adds two comparison views in the table bar: <i>Ranked heff</i> (exact Zeeman scans against the parent diatomic, including E<sub>z</sub> + B methyl-spin checks) and <i>Dual-isotope pairs</i>.</p>
+<p><b>Levels and crossings.</b> For <sup>2</sup>Σ candidates with sufficient constants, we diagonalize the effective Hamiltonian (Hund's case (b) basis |N G F M<sub>F</sub>⟩ including γ, b<sub>F</sub>, c, eQq<sub>0</sub>, and ligand hyperfine/quadrupole terms on two-spin models) up to 200 mT. Level plots and crossing lists keep only opposite-parity, same-M<sub>F</sub> pairs with angular factor |⟨a|n·(I×S)|b⟩|/I &gt; 0.02. The rotational basis runs to N = 11 for one-spin models and N = 9–12 for two-spin models depending on nuclear spins (for example, N = 12 for InBr<sup>+</sup>; each candidate card shows its model's N<sub>max</sub>). We exclude crossings that shift by more than 1 G at N<sub>max</sub> + 2 from B<sub>c</sub>. Each crossing is assigned to every N ↔ N+1 block carrying at least 20% of |⟨a|O|b⟩|. Among selected N pairs, we list the top X crossings below the field cut with smallest max(B<sub>c</sub>, B<sub>0</sub>)/(|O|/I) (defaults X = 3, cut = 50 mT, B<sub>0</sub> = 5 mT), plus the largest-|O|/I backup crossing between the cut and 100 mT (or 100–200 mT). The first listed crossing defines the headline B<sub>c</sub>, weak matrix element |W<sub>A</sub>|·|O|/I (up to |κ<sub>A</sub>|), and figures of merit max(B<sub>c</sub>, B<sub>0</sub>)/(|W<sub>A</sub>|·|O|/I) and max(B<sub>c</sub>, B<sub>0</sub>)/(|O|/I).</p>
 </section>
 
 <!-- Quick Guide Dialog -->
@@ -650,19 +651,19 @@ dialog dd{margin:0;overflow-wrap:anywhere}
  <div class="dlgbody">
   <div class="guide-sec">
    <h3>1. The physical mechanism</h3>
-   <p>In an open-shell <sup>2</sup>Σ molecule or molecular ion, opposite-parity rotational levels (N and N+1, spaced by 2B(N+1)) can lie close to adjacent carrier hyperfine manifolds (spaced at zero order by the carrier Fermi-contact interval (I+½)|b<sub>F</sub>|). When this matching gap δ<sub>N</sub> is small, a modest magnetic field B<sub>c</sub> tunes opposite-parity, same-m<sub>F</sub> sublevels into degeneracy, amplifying sensitivity to the nuclear anapole moment via H<sub>PV</sub>/h = −κ<sub>A</sub> W<sub>A</sub> n·(I×S)/I.</p>
+   <p>In an open-shell <sup>2</sup>Σ molecule or molecular ion, the rotational interval 2B(N+1) between levels N and N+1 can nearly match the carrier Fermi-contact hyperfine interval (I+½)|b<sub>F</sub>| between adjacent hyperfine manifolds. When the resulting zero-field matching gap δ<sub>N</sub> is small, a modest magnetic field B<sub>c</sub> tunes opposite-parity, same-m<sub>F</sub> sublevels into degeneracy, enhancing sensitivity to the nuclear anapole moment through H<sub>PV</sub>/h = −κ<sub>A</sub> W<sub>A</sub> n·(I×S)/I.</p>
   </div>
   <div class="guide-sec">
    <h3>2. Reading the table and uncertainty rankings</h3>
-   <p>The <b>bold nucleus</b> in each candidate formula is the NSD-PV spin carrier (useful in bialkalis where both nuclei carry spin); <code>heff</code> and <code>2-spin</code> chips mark candidates with effective-Hamiltonian level plots and two-spin models. The colored dot beside the electronic state marks <sup>2</sup>Σ certainty (only <i>sure</i> and <i>probably</i> are shown on landing; grey italics with ? mark ground states transferred by analogy). Colored dots beside 2B, (I+½)|b<sub>F</sub>|, and W<sub>A</sub> match the plot legend and show each constant's level of theory — tick <b>Show sources</b> in the table bar to display compact source tags directly beside each constant. Matching gaps δ<sub>min</sub> and crossing fields B<sub>c</sub> show ±1σ uncertainties (first-order Hellmann–Feynman propagation for B<sub>c</sub>) and N-pair labels <code>(N=a↔b)</code>, tinted <span class="noisy">amber</span> whenever σ exceeds |value| (crossings with σ(B<sub>c</sub>) &gt; B<sub>c</sub> also show a <code>local 1σ</code> badge marking local first-order Hellmann–Feynman sensitivity, not crossing probability). Click the <b>[RMS ▾]</b> badge inside any uncertain column header (or use <i>Rank ± by</i> in the table bar) to switch how uncertain rows rank without altering the numbers displayed.</p>
+   <p>The <b>bold nucleus</b> in each candidate formula is the NSD-PV spin carrier (useful in bialkalis where both nuclei carry spin); <code>heff</code> and <code>2-spin</code> chips mark candidates with effective-Hamiltonian plots and two-spin models. The colored dot beside the electronic state marks <sup>2</sup>Σ certainty (only <i>sure</i> and <i>probably</i> are shown by default; grey italics with ? mark ground states transferred by analogy). Colored dots beside 2B, (I+½)|b<sub>F</sub>|, and W<sub>A</sub> match the plot legend and show each constant's level of theory. Tick <b>Show sources</b> in the table bar to display compact source tags beside each constant. Matching gaps δ<sub>min</sub> and crossing fields B<sub>c</sub> show ±1σ uncertainties (first-order Hellmann–Feynman propagation for B<sub>c</sub>) and N-pair labels <code>(N=a↔b)</code>, tinted <span class="noisy">amber</span> whenever σ exceeds |value| (crossings with σ(B<sub>c</sub>) &gt; B<sub>c</sub> also show a <code>local 1σ</code> badge marking local first-order Hellmann–Feynman sensitivity, not crossing probability). Click the <b>[RMS ▾]</b> badge inside any uncertain column header (or use <i>Rank ± by</i> in the table bar) to switch how uncertain rows rank without changing the displayed numbers.</p>
   </div>
   <div class="guide-sec">
    <h3>3. Inspecting a candidate card</h3>
-   <p>Click any row or scatter-plot marker to inspect that isotopologue (use ← / → keys to step through the current table). Candidates with an effective-Hamiltonian (heff) model open directly to <b>Crossings (0–200 mT)</b> and <b>Zeeman Map (0–500 G)</b> (with optional <b>⚡ Live ±1σ &amp; Stark sliders</b> solved in Float64 in your browser), alongside tabs for <b>Energy Levels</b> and <b>Constants &amp; Sources</b>. Plotless diatomics and polyatomics open in a compact single-column card.</p>
+   <p>Click any row or scatter-plot marker to inspect that isotopologue (use ← / → keys to step through the current table). Candidates with an effective-Hamiltonian (heff) model open directly to <b>Crossings (0–200 mT)</b> and <b>Zeeman Map (0–500 G)</b> (with optional <b>⚡ Live ±1σ &amp; Stark sliders</b> that diagonalize the Hamiltonian in your browser), alongside tabs for <b>Energy Levels</b> and <b>Constants &amp; Sources</b>. Candidates without level plots open in a compact single-column card.</p>
   </div>
   <div class="guide-sec">
-   <h3>4. Composable quick filters &amp; scope</h3>
-   <p>The <b>Quick filters</b> strip at the top latches independently so you can combine selections freely (e.g. <i>≤50 mT</i> + <i>Measured</i> + <i>CC</i> + <i>Ions (+1)</i>; latching both <i>Measured</i> and <i>CC</i> shows candidates with either). Whenever quick filters are active, a scope bar above the table reports whether the view is comprehensive across the full survey or how many additional matches are hidden by sidebar limits (ratio bounds, ligand abundance, term symbols, or one isotopologue per molecule), with one-click <i>Clear sidebar limits</i>.</p>
+   <h3>4. Quick filters and survey scope</h3>
+   <p>Each button in the <b>Quick filters</b> bar toggles independently so you can combine them freely (for example, <i>≤50 mT</i> + <i>Measured</i> + <i>CC</i> + <i>Ions (+1)</i>; turning on both <i>Measured</i> and <i>CC</i> shows candidates with either). When any quick filter is active, a scope bar above the table shows whether all matching candidates are visible or how many are hidden by sidebar limits (ratio bounds, ligand abundance, term symbols, or one isotopologue per molecule), with a button to <i>Clear sidebar limits</i>.</p>
   </div>
   <div class="guide-ft">
    <button type="button" id="guidemethods">Jump to full Methods ↓</button>
@@ -677,7 +678,7 @@ dialog dd{margin:0;overflow-wrap:anywhere}
  <button type="button" class="usopt" data-um="rms"><div class="ut"><span>RMS √(X² + σ²)</span><span>default</span></div><div class="ud">Smallest combined value and 1σ error; keeps σ ≫ |X| rows from crowding the top.</div></button>
  <button type="button" class="usopt" data-um="q90"><div class="ut"><span>90% upper (Q90)</span><span>folded normal</span></div><div class="ud">90th percentile of |X + σz| under a folded-normal model on the tabulated ±1σ uncertainty.</div></button>
  <button type="button" class="usopt" data-um="ub1"><div class="ut"><span>1σ upper (|X| + σ)</span><span>linear</span></div><div class="ud">Central magnitude plus 1σ uncertainty.</div></button>
- <button type="button" class="usopt" data-um="nom"><div class="ut"><span>Nominal |X|</span><span>central only</span></div><div class="ud">Ignores σ; shows every low-nominal candidate regardless of error bar.</div></button>
+ <button type="button" class="usopt" data-um="nom"><div class="ut"><span>Nominal |X|</span><span>central only</span></div><div class="ud">Ignores σ; ranks by |X| alone regardless of uncertainty.</div></button>
  <button type="button" class="usopt" data-um="unc"><div class="ut"><span>Uncertainty σ</span><span>precision</span></div><div class="ud">Smallest 1σ error first (measured and exact rows at the top).</div></button>
 </div>
 
@@ -737,17 +738,17 @@ dialog dd{margin:0;overflow-wrap:anywhere}
     <div id="hzm-pane" class="pane-box">
      <div class="pane-hd">
       <h3>Zeeman Map, 0–500 G</h3>
-      <button type="button" id="livebtn" class="preset" aria-pressed="false" title="Lazy-load Float64 operator blocks and solve Zeeman/Stark levels live in the browser">⚡ Live ±1σ Sliders</button>
+      <button type="button" id="livebtn" class="preset" aria-pressed="false" title="Load the Hamiltonian operators and solve Zeeman and Stark levels live in the browser">⚡ Live ±1σ Sliders</button>
      </div>
      <div id="nox-note" class="hint" hidden style="margin-bottom:6px">No converged crossings with |O|/I &gt; 0.02 below 200 mT.</div>
      <div id="livebox" hidden>
       <div class="livestat"><div id="livestat"></div><button type="button" id="livereset">Reset to ref</button></div>
       <div id="livecap" class="livecap" hidden></div>
       <div id="livegrid" class="livegrid"></div>
-      <div class="hint" style="margin-top:5px">Exact linear H<sub>0</sub> decomposition in Float64; H<sub>B</sub> and H<sub>E</sub> stay at reference g<sub>l</sub> and d.</div>
+      <div class="hint" style="margin-top:5px">Exact diagonalization of H<sub>0</sub>(θ) + H<sub>B</sub> + H<sub>E</sub> in double precision; H<sub>B</sub> and H<sub>E</sub> stay at the reference g<sub>l</sub> and d.</div>
      </div>
      <div class="pane-ctl" id="hzm-ctl">
-      <label>Colour<select id="hc"><option value="p">parity</option><option value="m">m_F</option></select></label>
+      <label>Color<select id="hc"><option value="p">parity</option><option value="m">m_F</option></select></label>
       <label>Zoom<select id="hxs" style="max-width:14em"></select></label>
       <label><input type="checkbox" id="hxo">Only pair</label>
       <details class="pop" id="hmaxes">
@@ -810,7 +811,7 @@ dialog dd{margin:0;overflow-wrap:anywhere}
    </details>
    <dl id="dlgb"></dl>
    <details id="techprov" hidden>
-    <summary>Raw source files &amp; notes</summary>
+    <summary>Unabridged source strings</summary>
     <div id="techprovb"></div>
    </details>
   </div>
@@ -999,10 +1000,10 @@ const TIP={
  hf2b:"Ratio (I+½)|b_F| / (2B). In a one-spin 2Σ state, opposite-parity levels in N and N+1 match near zero field when this ratio is close to N + 1; in two-spin models (such as bialkalis), ligand hyperfine coupling can bridge a gap even below 1.",
  d0:"Zero-field matching gap δ0 (MHz) for N = 0 ↔ 1, ± 1σ uncertainty (amber if σ > |δ0|).",
  dmin:"Smallest zero-field matching gap δmin (MHz) over ticked N pairs, ± 1σ uncertainty (amber if σ > |δmin|), labeled (N=a↔b). Uses the strong pair (|O|/I > 0.02) of the full heff model when available.",
- gsrc:"Model behind δ0 and δmin: heff T1/T2 (one-spin or two-spin) uses the full effective Hamiltonian with c, γ, eQq0 (and ligand spin); xstate/analytic/exact-S use the survey's simpler level model.",
- bc:"Headline crossing field B_c (mT) among ticked N pairs, labeled (N=a↔b): first listed crossing by smallest max(B_c, B_0)/(|O|/I) below the cut, else the strongest backup crossing above it. ± is the first-order Hellmann–Feynman uncertainty σ(B_c) propagated from all Hamiltonian constants at the crossing eigenstates. Crossings with σ(B_c) > B_c are badged local 1σ (local first-order Hellmann–Feynman sensitivity, not crossing probability); σ(δ)/slope marks the fallback zero-field gap uncertainty divided by slope when no sidecar entry exists.",
+ gsrc:"Model behind δ0 and δmin: heff T1/T2 (one-spin or two-spin) uses the full effective Hamiltonian with c, γ, eQq0 (and ligand spin); xstate/analytic/exact-S use the survey's zero-field level model.",
+ bc:"Headline crossing field B_c (mT) among ticked N pairs, labeled (N=a↔b): first listed crossing by smallest max(B_c, B_0)/(|O|/I) below the cut, else the largest-|O|/I backup crossing above it. ± is the first-order Hellmann–Feynman uncertainty σ(B_c) propagated from all Hamiltonian constants at the crossing eigenstates. Crossings with σ(B_c) > B_c are badged local 1σ (local first-order Hellmann–Feynman sensitivity, not crossing probability); σ(δ)/slope marks the fallback zero-field gap uncertainty divided by slope where no Hellmann–Feynman value is tabulated.",
  oc:"Angular factor |O|/I = |⟨a|n·(I×S)|b⟩|/I at the headline crossing B_c.",
- xl:"Listed crossings for ticked N pairs as B (mT), |O|/I (N=a↔b): top X below the cut, then | and the strongest backup crossing above it.",
+ xl:"Listed crossings for ticked N pairs as B (mT), |O|/I (N=a↔b): top X below the cut, then | and the largest-|O|/I backup crossing above it.",
  wao:"Weak matrix element |W_A| × |O|/I at the headline crossing B_c (Hz), up to |κ_A| (plotted 1σ bars reflect W_A uncertainty only).",
  fom:"Figure of merit max(B_c, B_0) / (|W_A| × |O|/I) in µT/Hz to minimize (B_0 default 5 mT; plotted 1σ bars reflect W_A uncertainty only).",
  fob:"Field-over-mixing figure of merit max(B_c, B_0) / (|O|/I) in mT without W_A, to minimize (B_0 default 5 mT).",
@@ -1154,7 +1155,7 @@ const pmS=(t,noisy)=>noisy?`<span class="noisy" title="1σ uncertainty exceeds |
  fmtBcs=s=>fmt(s,s<1?2:s<100?1:0);
 /*BC_FMT_START*/
 const BC_LOC_TIP="Local first-order Hellmann–Feynman sensitivity, not crossing probability (σ(B_c) > B_c; nonlinear branch curvature and the B ≥ 0 boundary enter).";
-const BC_FB_TIP="Fallback uncertainty: zero-field gap uncertainty divided by slope (no Hellmann–Feynman sidecar entry).";
+const BC_FB_TIP="Fallback uncertainty: zero-field gap uncertainty divided by slope (no Hellmann–Feynman value tabulated).";
 const BC_LOC_FB_TIP="Local first-order sensitivity (zero-field gap uncertainty divided by slope), not crossing probability (σ(B_c) > B_c; nonlinear branch curvature and the B ≥ 0 boundary enter).";
 const BC_HF_TIP="First-order Hellmann–Feynman crossing-field uncertainty σ(B_c) propagated from all Hamiltonian constants.";
 function bcFmt(bc,bcs,fb=false,unit=""){
@@ -1474,7 +1475,7 @@ function updateScopeBar(shownIso,preOneCount,preSelCount){
   addC(SEL?Math.max(0,preSelCount-shownIso.length):0,"plot selection");
   addC(q?pool.filter(r=>!matchQuery(r,q)).length:0,"search text");
   bar.dataset.state="partial";
-  bar.innerHTML=`<div class="rec-row"><span><b>Scope:</b> showing <b>${shownIso.length}</b> of <b>${totalIso}</b> matching isotopologues (${totalMol} molecules) across the ${corpus}${polyNote} — <b>${hiddenN}</b> hidden by sidebar limits${causes.length?`: ${esc(causes.join(", "))}`:""}.</span><button type="button" id="scopeclear">Clear sidebar limits</button></div>`;
+  bar.innerHTML=`<div class="rec-row"><span><b>Scope:</b> showing <b>${shownIso.length}</b> of <b>${totalIso}</b> matching isotopologues (${totalMol} molecules) across the ${corpus}${polyNote}; <b>${hiddenN}</b> hidden by sidebar limits${causes.length?` (${esc(causes.join(", "))})`:""}.</span><button type="button" id="scopeclear">Clear sidebar limits</button></div>`;
   bar.hidden=false;
   $("scopeclear").onclick=clearSidebarLimits;
  }else if(totalIso===0){
@@ -1484,7 +1485,7 @@ function updateScopeBar(shownIso,preOneCount,preSelCount){
  }else{
   const relaxed=termsChanged()||numChanged()||!$("one").checked||checkedVals("s2").sort().join(",")!=="probably,sure";
   bar.dataset.state="complete";
-  bar.innerHTML=`<div class="rec-row"><span><b>✓ Comprehensive:</b> showing all <b>${totalIso}</b> matching isotopologues (${totalMol} molecules) across the ${corpus}${polyNote} — no sidebar limits hide matching rows.</span>${relaxed?'<button type="button" id="scoperestore">Restore sidebar defaults</button>':""}</div>`;
+  bar.innerHTML=`<div class="rec-row"><span><b>All matches shown:</b> all <b>${totalIso}</b> matching isotopologues (${totalMol} molecules) across the ${corpus}${polyNote} (no sidebar limits active).</span>${relaxed?'<button type="button" id="scoperestore">Restore sidebar defaults</button>':""}</div>`;
   bar.hidden=false;
   if($("scoperestore"))$("scoperestore").onclick=restoreSidebarDefaults;
  }
@@ -1572,7 +1573,7 @@ const vlines=(xs,y0,y1,name,labs,yl)=>{
 };
 const PVIEWS={
  b2_hf:{xl:"2B",xu:" (GHz)",xt:()=>"2B (GHz)",yl:"(I+½)|bF|",yu:" (GHz)",yt:"carrier Fermi-contact (I+½)|b<sub>F</sub>| (GHz)",xs:"log",ys:"log",x1:"",
-  cap:"Each marker is one isotopologue (filled: ion, open: neutral; color/shape: b<sub>F</sub> level of theory). Dotted lines mark (I+½)|b<sub>F</sub>| = 2B(N+1), where carrier Fermi-contact and rotational intervals match at zero field; click any marker to open its spectrum.",
+  cap:"Each marker is one isotopologue (filled: ion, open: neutral; color/shape: b<sub>F</sub> level of theory). Dotted lines mark (I+½)|b<sub>F</sub>| = 2B(N+1), where carrier Fermi-contact and rotational intervals match at zero field; click any marker to open its card.",
   c:["B2","hf"],x:r=>r.B2,y:r=>r.hf,dx:sB2,dy:shf,
   guides:(x0,x1)=>[0,1,2,3,4].map(N=>({type:"scatter",mode:"lines",x:[x0,x1],y:[x0*(N+1),x1*(N+1)],hoverinfo:"skip",
    showlegend:N===0,name:"(I+½)|bF| = 2B(N+1), N = 0–4",line:{dash:"dot",width:1,color:css("--mut")},legendgroup:"guides"}))},
@@ -1855,11 +1856,11 @@ function renderProvDrawer(r,pdata){
   const cl=cleanCite(r.refs);
   if(cl)for(const g of splitCiteGroups(cl))internPub(g.pub);
  }
- if(r.refs)rawAudits.push(["Row refs",r.refs]);
+ if(r.refs)rawAudits.push(["Row references",r.refs]);
  if(r.poly&&r.gsrc_geom)rawAudits.push(["Geometry",r.gsrc_geom]);
  if(r.poly&&r.bFsrc)rawAudits.push(["b_F (poly)",r.bFsrc]);
  if(r.poly&&r.WAsrc)rawAudits.push(["W_A (poly)",r.WAsrc]);
- $("pdrawers").innerHTML=`Spectroscopic constants (${items.length} present${presentSyms.length?`: ${presentSyms.join(", ")}`:""})`;
+ $("pdrawers").innerHTML=`Spectroscopic constants (${items.length}${presentSyms.length?`: ${presentSyms.join(", ")}`:""})`;
  $("pdrawerb").innerHTML=items.length
   ?`<table class="ptbl"><thead><tr><th>Constant</th><th class="numh">Value ± 1σ</th><th>Level of theory / source</th><th>Ref</th></tr></thead><tbody>${items.join("")}</tbody></table>`
   :`<div class="hint" style="padding:8px">No tabulated spectroscopic constants.</div>`;
@@ -2224,7 +2225,7 @@ function xopen(r){
  xplot(r);
  xsLoadChunk(r.xc).then(()=>{if(tok!==XREQ||CUR_ID!==r.id)return;$("xpn").textContent="";xplot(r);}).catch(()=>{
   if(tok!==XREQ)return;
-  $("xpn").textContent=location.protocol==="file:"?`Showing ${r.xs.length} inline summary crossings (all ${r.xn} crossings load over HTTP, not file://).`:`Could not load full crossing list (showing ${r.xs.length} of ${r.xn}).`;
+  $("xpn").textContent=location.protocol==="file:"?`Showing ${r.xs.length} summary crossings (all ${r.xn} load over HTTP, not from file://).`:`Could not load full crossing list (showing ${r.xs.length} of ${r.xn}).`;
  });
 }
 function xplot(r){
@@ -2403,8 +2404,8 @@ function hplots(r){
 
   hzm(d);
   if(DLG_TAB==="lvl"){HZ_DIRTY=false;hzGapChange();}else{HZ_DIRTY=true;}
-  const filterNote=unfiltered?` Active N filter selects N = ${r.Np} (no separate level-gap diagram stored); showing unfiltered model reference N = ${NP(d.Nmatch,d.Nmatch+1)}.`:"";
-  $("hn").textContent=`Basis up to N = ${d.nmax}; model matching pair N = ${NP(d.Nmatch,d.Nmatch+1)}.${filterNote} Energies are referenced to the lowest level shown. F and parity are exact at B = 0, while N and G label states with weight ≥ ${d.clean}. At B > 0 each M_F sublevel retains its zero-field N, G, and F labels. The Zeeman map spans N = ${d.Nmatch}, ${d.Nmatch+1} (plus any N with a crossing below ${HBMAX} G), computed every ${d.step} G and drawn piecewise-linear to within ${d.tol} MHz.`;
+  const filterNote=unfiltered?` Active N filter selects N = ${r.Np} (no separate gap diagram stored); showing the unfiltered model reference N = ${NP(d.Nmatch,d.Nmatch+1)}.`:"";
+  $("hn").textContent=`Basis up to N = ${d.nmax}; model matching pair N = ${NP(d.Nmatch,d.Nmatch+1)}.${filterNote} Energies are referenced to the lowest level shown. F and parity are exact at B = 0, while N and G label states with weight ≥ ${d.clean}. At B > 0 each M_F sublevel keeps its zero-field N, G, and F labels. The Zeeman map spans N = ${d.Nmatch}, ${d.Nmatch+1} (plus any N with a crossing below ${HBMAX} G), computed every ${d.step} G and drawn as piecewise-linear curves accurate to within ${d.tol} MHz.`;
  }).catch(()=>{if(tok!==HREQ||!$("dlg").open||CUR_ID!==r.id)return;
   clearHeffPlots();
   $("hm-load").textContent=location.protocol==="file:"?"Effective-Hamiltonian level plots load only over HTTP, not from file://.":"Level data for this model did not load.";});
@@ -2922,7 +2923,7 @@ function liveToggle(){
  btn.classList.add("active");btn.setAttribute("aria-pressed","true");
  box.hidden=false;$("livecap").hidden=true;$("livegrid").innerHTML="";
  $("ovgrid")?.classList.add("live-expanded");
- st.textContent="Loading Float64 operator blocks…";
+ st.textContent="Loading Hamiltonian operators…";
  requestAnimationFrame(()=>resizePlots("hm"));
  opLoad(id).then(hop=>{
   if(tok!==LIVE.req||!$("dlg").open||!LIVE.row||LIVE.row.id!==id)return;
@@ -2936,7 +2937,7 @@ function liveToggle(){
   LIVE.loading=false;LIVE.on=false;btn.classList.remove("active");btn.setAttribute("aria-pressed","false");
   $("ovgrid")?.classList.remove("live-expanded");
   requestAnimationFrame(()=>resizePlots("xp","hm"));
-  const msg=location.protocol==="file:"?"Live solver requires HTTP, not file://.":"Operator bundle is not available for this model.";
+  const msg=location.protocol==="file:"?"Live solver requires HTTP, not file://.":"Hamiltonian operators are not available for this model.";
   st.innerHTML=`<span>${msg}</span><button type="button" id="liveclose">Dismiss</button>`;
   $("liveclose").onclick=()=>{box.hidden=true;};
  });
@@ -3128,19 +3129,19 @@ function liveDraw(fullSweep){
  if(Ez>0){
   const gapTxt=Number.isFinite(minStarkGap)?`min Stark anticrossing gap ≈ <b>${minStarkGap.toFixed(2)} MHz</b>`+(starkAtB!=null?` near ${starkAtB.toFixed(1)} G`:""):"parity-mixed Stark spectrum";
   const phTxt=LIVE.row?.dph?` · <span class="noisy">placeholder d = ${hop.op.d_D.toFixed(2)} D (no dipole computed; Stark shift scales as d·E<sub>z</sub>)</span>`:"";
-  st.innerHTML=`<span><b>Stark E<sub>z</sub> = ${Ez.toFixed(0)} V/cm</b> · ${gapTxt}${phTxt} · <span class="iso">Float64 ${dtSolve.toFixed(1)} ms (${nb} pts)</span></span>`;
+  st.innerHTML=`<span><b>Stark E<sub>z</sub> = ${Ez.toFixed(0)} V/cm</b> · ${gapTxt}${phTxt} · <span class="iso">${dtSolve.toFixed(1)} ms (${nb} pts)</span></span>`;
  }else if(fullSweep||focusBlk){
   const best=liveXs.length?liveXs.slice().sort(byHead)[0]:null;
-  const ftag=heavyFocus?` (focused on m<sub>F</sub> ${hfrac(focusBlk.mF)} for 60-fps speed)`:"";
+  const ftag=heavyFocus?` (showing m<sub>F</sub> ${hfrac(focusBlk.mF)} only for interactive speed)`:"";
   if(best){
    const refLbl=zoomX?"zoomed ref":"model ref (0–500 G)";
    const db=refHead?(best.B-refHead.B)/10:null,dbTxt=db!=null?` (ΔB<sub>c</sub> ${db>=0?"+":""}${db.toFixed(2)} mT vs ${refLbl})`:"";
-   st.innerHTML=`<span><b>Best live crossing in [${B0.toFixed(0)}, ${B1.toFixed(0)}] G: B<sub>c</sub> = ${(best.B/10).toFixed(2)} mT</b> (${best.B.toFixed(1)} G)${dbTxt} · <b>|O|/I = ${best.O.toFixed(3)}</b> · m<sub>F</sub> ${hfrac(best.mF)} · ${liveXs.length} crossing${liveXs.length===1?"":"s"}${ftag} · <span class="iso">Float64 ${dtSolve.toFixed(1)} ms</span></span>`;
+   st.innerHTML=`<span><b>Best live crossing in [${B0.toFixed(0)}, ${B1.toFixed(0)}] G: B<sub>c</sub> = ${(best.B/10).toFixed(2)} mT</b> (${best.B.toFixed(1)} G)${dbTxt} · <b>|O|/I = ${best.O.toFixed(3)}</b> · m<sub>F</sub> ${hfrac(best.mF)} · ${liveXs.length} crossing${liveXs.length===1?"":"s"}${ftag} · <span class="iso">${dtSolve.toFixed(1)} ms</span></span>`;
   }else{
-   st.innerHTML=`<span><b>No crossing</b> with |O|/I &gt; 0.02 in [${B0.toFixed(0)}, ${B1.toFixed(0)}] G${ftag} · <span class="iso">Float64 ${dtSolve.toFixed(1)} ms</span></span>`;
+   st.innerHTML=`<span><b>No crossing</b> with |O|/I &gt; 0.02 in [${B0.toFixed(0)}, ${B1.toFixed(0)}] G${ftag} · <span class="iso">${dtSolve.toFixed(1)} ms</span></span>`;
   }
  }else{
-  st.innerHTML=`<span>Solving live Float64 curves (${nb} pts, <b>${dtSolve.toFixed(1)} ms</b>) · release to refine B<sub>c</sub> &amp; |O|/I…</span>`;
+  st.innerHTML=`<span>Solving live curves (${nb} pts, <b>${dtSolve.toFixed(1)} ms</b>) · release to refine B<sub>c</sub> and |O|/I…</span>`;
  }
 }
 
