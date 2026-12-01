@@ -111,7 +111,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}
 
 #polynote{margin:0;padding:6px 14px;font-size:12px;background:var(--acc-bg);border-bottom:1px solid var(--acc-bd);color:var(--fg)}
 .workspace{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}
-.workspace[data-view="table"] .plotcard,.workspace[data-view="plot"] .tablecard{display:none}
+.workspace[data-view="table"] .plotcard,.workspace[data-view="table"] .split-rz,.workspace[data-view="plot"] .tablecard,.workspace[data-view="plot"] .split-rz{display:none}
 
 /* Plot Card */
 .plotcard{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--surf);border-bottom:1px solid var(--line)}
@@ -123,8 +123,23 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}
 .pbar-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .pbar-r label.chk{display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer}
 .plotcap{padding:5px 14px 2px;font-size:12px;color:var(--mut);line-height:1.35;background:var(--surf)}
-.plotpane{height:clamp(280px,42vh,460px);min-height:220px;position:relative}
+.plotpane{height:clamp(340px,48vh,540px);min-height:240px;position:relative;display:flex;align-items:center;justify-content:center;padding:4px 14px 8px}
+.plotstage{position:relative;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0}
 #plot{width:100%;height:100%}
+.pbar-rz,.split-rz{display:none;position:relative;touch-action:none;user-select:none}
+.pbar-rz::after,.split-rz::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:999px;background:var(--line);transition:background .12s,transform .12s}
+.pbar-rz:hover::after,.pbar-rz.drag::after,.split-rz:hover::after,.split-rz.drag::after{background:var(--acc)}
+.pbar-rz-x{position:absolute;top:12px;bottom:28px;right:-10px;width:12px;cursor:ew-resize;z-index:5}
+.pbar-rz-x::after{width:4px;height:40px}
+.pbar-rz-x:hover::after,.pbar-rz-x.drag::after{transform:translate(-50%,-50%) scaleX(1.25)}
+.pbar-rz-y{position:absolute;left:36px;right:20px;bottom:-8px;height:12px;cursor:ns-resize;z-index:5}
+.pbar-rz-y::after{width:44px;height:4px}
+.pbar-rz-y:hover::after,.pbar-rz-y.drag::after{transform:translate(-50%,-50%) scaleY(1.25)}
+.split-rz{background:var(--bg);border-bottom:1px solid var(--line);cursor:ns-resize;flex:none}
+.split-rz::after{width:44px;height:4px}
+.split-rz:hover,.split-rz.drag{background:var(--acc-bg)}
+body.resizing-x,body.resizing-x *{cursor:ew-resize !important;user-select:none !important}
+body.resizing-y,body.resizing-y *{cursor:ns-resize !important;user-select:none !important}
 
 /* Popovers (Axes & Columns) */
 details.pop{position:relative}
@@ -370,15 +385,32 @@ dialog dd{margin:0;overflow-wrap:anywhere}
  .app.rail-closed{grid-template-columns:minmax(0,1fr)}
  .app.rail-closed aside{display:none}
  aside{overflow-y:auto;border-right:1px solid var(--line);border-bottom:0}
- .workspace{display:grid;grid-template-rows:auto minmax(0,1fr)}
- .plotcard{height:clamp(275px,38vh,430px);min-height:220px;max-height:68vh;resize:vertical;overflow:hidden}
+ .workspace{display:grid;grid-template-rows:auto 9px minmax(0,1fr)}
+ .plotcard{height:var(--split-h,clamp(440px,56vh,620px));min-height:260px;max-height:84vh;overflow:hidden;border-bottom:0}
  .plotpane{height:auto;min-height:0;flex:1}
+ .workspace[data-view="split"] .split-rz{display:block;height:9px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+ .workspace[data-view="split"] .plotstage{width:var(--plot-w,min(100%,880px));height:100%}
+ .workspace[data-view="split"] .pbar-rz-x{display:block}
  .workspace[data-view="table"],.workspace[data-view="plot"]{grid-template-rows:minmax(0,1fr)}
- .workspace[data-view="plot"] .plotcard{height:100%;max-height:none;resize:none;border-bottom:0}
+ .workspace[data-view="plot"] .plotcard{height:100%;max-height:none;border-bottom:0}
+ .workspace[data-view="plot"] .plotpane{align-items:flex-start;padding:8px 18px 18px}
+ .workspace[data-view="plot"] .plotstage{width:var(--plot-w,min(100%,1140px));height:var(--plot-h,min(100%,760px))}
+ .workspace[data-view="plot"] .pbar-rz-x,.workspace[data-view="plot"] .pbar-rz-y{display:block}
+}
+@media (min-width:1000px) and (max-width:1749px){
+ .shell:has(.workspace[data-view="split"]){height:auto;min-height:100vh}
+ .shell:has(.workspace[data-view="split"]) aside{position:sticky;top:0;max-height:100vh;align-self:start}
+ .workspace[data-view="split"] .tablecard{height:clamp(540px,78vh,920px)}
 }
 @media (min-width:1750px){
- .workspace[data-view="split"]{grid-template-columns:minmax(0,35fr) minmax(0,65fr);grid-template-rows:minmax(0,1fr)}
- .workspace[data-view="split"] .plotcard{height:auto;max-height:none;resize:none;border-bottom:0;border-right:1px solid var(--line)}
+ .workspace[data-view="split"]{grid-template-columns:var(--split-w,43%) 9px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .workspace[data-view="split"] .plotcard{height:auto;max-height:none;border-bottom:0;border-right:0}
+ .workspace[data-view="split"] .split-rz{height:auto;width:9px;cursor:ew-resize;border-top:0;border-bottom:0;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+ .workspace[data-view="split"] .split-rz::after{width:4px;height:44px}
+ .workspace[data-view="split"] .plotpane{align-items:flex-start;padding:8px 14px 16px}
+ .workspace[data-view="split"] .plotstage{width:100%;height:var(--plot-h,min(100%,760px))}
+ .workspace[data-view="split"] .pbar-rz-x{display:none}
+ .workspace[data-view="split"] .pbar-rz-y{display:block}
 }
 @media (max-width:999px){
  .app aside{position:fixed;inset:0 auto 0 0;width:min(315px,88vw);height:100dvh;overflow-y:auto;z-index:45;transform:translateX(-105%);transition:transform .18s ease;border-right:1px solid var(--line);border-bottom:0;box-shadow:var(--sh)}
@@ -499,7 +531,7 @@ dialog dd{margin:0;overflow-wrap:anywhere}
   <div class="rail-ft">
    <button type="button" id="reset">Reset all filters</button>
   </div>
-  <div class="hint" style="padding:2px 2px 0"><a href="#methods">Methods</a> · Built from cc7e603, 2026-11-30.</div>
+  <div class="hint" style="padding:2px 2px 0"><a href="#methods">Methods</a> · Built from 2b0cf05, 2026-12-01.</div>
  </div>
 </aside>
 
@@ -567,8 +599,16 @@ dialog dd{margin:0;overflow-wrap:anywhere}
     </div>
    </div>
    <div class="plotcap" id="plotcap"></div>
-   <div class="plotpane"><div id="plot"></div></div>
+   <div class="plotpane" id="plotpane">
+    <div class="plotstage" id="plotstage">
+     <div id="plot"></div>
+     <div class="pbar-rz pbar-rz-x" id="plotrzx" role="separator" aria-orientation="vertical" title="Drag to adjust plot width / aspect ratio (double-click to reset)"></div>
+     <div class="pbar-rz pbar-rz-y" id="plotrzy" role="separator" aria-orientation="horizontal" title="Drag to adjust plot height / aspect ratio (double-click to reset)"></div>
+    </div>
+   </div>
   </section>
+
+  <div class="split-rz" id="splitrz" role="separator" title="Drag to resize plot and table (double-click to reset)"></div>
 
   <section class="tablecard" aria-label="Candidate table">
    <div class="tablebar">
@@ -1290,7 +1330,7 @@ $("presets").addEventListener("click",e=>{
 function setViewMode(mode){
  $("ws").dataset.view=mode;
  document.querySelectorAll("#viewseg button").forEach(b=>b.classList.toggle("active",b.dataset.view===mode));
- if(mode!=="table"&&HAS_PLOTLY())requestAnimationFrame(()=>Plotly.Plots.resize($("plot")));
+ if(mode!=="table"&&HAS_PLOTLY())requestAnimationFrame(()=>{if(LAST_PLOT_ROWS)plot(LAST_PLOT_ROWS);Plotly.Plots.resize($("plot"));});
 }
 $("viewseg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setViewMode(b.dataset.view);});
 
@@ -1656,7 +1696,9 @@ function pointHover(r,V){
   +(r.bc!=null?` · B<sub>c</sub> ${fmt(r.bc,2)}${r.bcs>0?` ± ${fmtBcs(r.bcs)}`:""} mT${bcNoteText(r.bc,r.bcs,!!r.bcsFb)}${r.bp?` (N=${r.bp})`:""}`:"")
   +(V.custom?`<br>${V.xt()} ${Number(V.x(r)).toPrecision(4)} · ${V.yt} ${Number(V.y(r)).toPrecision(4)}`:"");
 }
+let LAST_PLOT_ROWS=null;
 function plot(rows){
+ LAST_PLOT_ROWS=rows;
  if(!HAS_PLOTLY()){$("plot").innerHTML='<div class="hint" style="padding:18px">Interactive plots require Plotly (CDN unreachable offline). The table, filters, and candidate constants remain available.</div>';return;}
  const V=curView(),xl=$("xs").value==="log",yl=$("ys").value==="log";
  const pts=rows.filter(r=>vOk(V.x(r),xl)&&vOk(V.y(r),yl)),
@@ -1687,11 +1729,71 @@ function plot(rows){
   showlegend:false,hoverinfo:"skip",marker:{size:20,symbol:"circle-open",color:css("--fg"),line:{width:2.4,color:css("--fg")}}});
  RINGID=RINGWANT=null;
  const mob=window.innerWidth<700;
+ const pe=$("plot"),pw=pe.clientWidth||window.innerWidth,ph=pe.clientHeight||360;
+ const sideLeg=!mob&&pw>=680&&ph>=230&&(pw/ph>=1.32);
+ const leg=sideLeg?{orientation:"v",x:1.02,xanchor:"left",y:1,yanchor:"top",tracegroupgap:0,font:{size:ph<310?9.8:10.5}}:
+  {orientation:"h",x:0,y:mob?-0.28:-0.14,yanchor:"top",tracegroupgap:2,font:{size:mob?9.5:10}};
+ const mrg=sideLeg?{l:62,r:10,t:10,b:46}:(mob?{l:52,r:10,t:10,b:96}:{l:60,r:14,t:12,b:104});
  Plotly.react("plot",traces,{uirevision:ui,paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",
-  font:{color:css("--fg"),size:mob?10.5:11.5},margin:mob?{l:52,r:10,t:8,b:96}:{l:58,r:12,t:8,b:46},dragmode:"zoom",hovermode:"closest",
+  font:{color:css("--fg"),size:mob?10.5:11.5},margin:mrg,dragmode:"zoom",hovermode:"closest",
   xaxis:{type:xl?"log":"linear",range:[...XR],title:{text:V.xt()},gridcolor:css("--line")},yaxis:{type:yl?"log":"linear",range:[...YR],title:{text:V.yt},gridcolor:css("--line")},
-  legend:mob?{orientation:"h",y:-0.28,yanchor:"top",font:{size:9.5}}:{orientation:"h",y:1.10,font:{size:10.5}}},{displaylogo:false,responsive:true,doubleClick:false,modeBarButtonsToRemove:["autoScale2d","resetScale2d"]});
+  legend:leg},{displaylogo:false,responsive:true,doubleClick:false,modeBarButtonsToRemove:["autoScale2d","resetScale2d"]});
 }
+if(typeof ResizeObserver!=="undefined"){
+ let _prz=0,_lastSide=null;
+ new ResizeObserver(()=>{
+  if(_prz||$("ws").dataset.view==="table"||!HAS_PLOTLY()||!$("plot").data)return;
+  _prz=requestAnimationFrame(()=>{
+   _prz=0;
+   const pe=$("plot"),pw=pe.clientWidth,ph=pe.clientHeight;
+   if(!pw||!ph)return;
+   const side=window.innerWidth>=700&&pw>=680&&ph>=230&&(pw/ph>=1.32);
+   if(side!==_lastSide&&LAST_PLOT_ROWS){_lastSide=side;plot(LAST_PLOT_ROWS);}
+   else Plotly.Plots.resize(pe);
+  });
+ }).observe($("plot"));
+}
+// Draggable plot width/height and split-pane bars (double-click any bar to reset)
+(function initPlotResizeBars(){
+ const ws=$("ws"),pane=$("plotpane"),stage=$("plotstage"),card=ws?.querySelector(".plotcard");
+ const rzx=$("plotrzx"),rzy=$("plotrzy"),srz=$("splitrz");
+ if(!ws||!pane||!stage||!card||!rzx||!rzy||!srz)return;
+ const bindDrag=(el,axisFn,onMove,onReset)=>{
+  el.addEventListener("dblclick",()=>{onReset();if(HAS_PLOTLY()&&$("plot").data)requestAnimationFrame(()=>Plotly.Plots.resize($("plot")));});
+  el.addEventListener("pointerdown",e=>{
+   if(e.button!==0)return;
+   e.preventDefault();
+   const axis=axisFn(),start={x:e.clientX,y:e.clientY,w:stage.getBoundingClientRect().width,h:stage.getBoundingClientRect().height,
+    cw:card.getBoundingClientRect().width,ch:card.getBoundingClientRect().height,pw:pane.clientWidth-28,ph:pane.clientHeight-16,ww:ws.clientWidth,wh:ws.clientHeight};
+   el.classList.add("drag");document.body.classList.add(axis==="x"?"resizing-x":"resizing-y");
+   el.setPointerCapture?.(e.pointerId);
+   const move=ev=>onMove(ev,start,axis);
+   const stop=ev=>{el.classList.remove("drag");document.body.classList.remove("resizing-x","resizing-y");
+    el.releasePointerCapture?.(ev.pointerId);window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",stop);window.removeEventListener("pointercancel",stop);};
+   window.addEventListener("pointermove",move);window.addEventListener("pointerup",stop);window.addEventListener("pointercancel",stop);
+  });
+ };
+ // Right edge of plotstage: centered 2*dx keeps right handle glued 1:1 to cursor
+ bindDrag(rzx,()=>"x",(ev,s)=>{
+  const w=Math.max(440,Math.min(s.pw,Math.round(s.w+2*(ev.clientX-s.x))));
+  ws.style.setProperty("--plot-w",w+"px");
+ },()=>ws.style.removeProperty("--plot-w"));
+ // Bottom edge of plotstage (ultrawide Split & full Plot view)
+ bindDrag(rzy,()=>"y",(ev,s)=>{
+  const h=Math.max(280,Math.min(s.ph,Math.round(s.h+(ev.clientY-s.y))));
+  ws.style.setProperty("--plot-h",h+"px");
+ },()=>ws.style.removeProperty("--plot-h"));
+ // Divider bar between plotcard and tablecard (horizontal in stacked Split, vertical in >=1750px Split)
+ bindDrag(srz,()=>window.innerWidth>=1750?"x":"y",(ev,s,axis)=>{
+  if(axis==="x"){
+   const pct=Math.max(26,Math.min(68,((s.cw+(ev.clientX-s.x))/Math.max(1,s.ww))*100));
+   ws.style.setProperty("--split-w",pct.toFixed(1)+"%");
+  }else{
+   const h=Math.max(260,Math.min(Math.round(window.innerHeight*0.84),Math.round(s.ch+(ev.clientY-s.y))));
+   ws.style.setProperty("--split-h",h+"px");
+  }
+ },()=>{ws.style.removeProperty("--split-w");ws.style.removeProperty("--split-h");});
+})();
 
 // Public-facing citation parser; sources arrive already public from the build; this only tidies them
 function trimDoi(m){
@@ -3267,7 +3369,7 @@ document.querySelectorAll("aside input, aside select, .plotbar input, .plotbar s
  });
 });
 $("reset").onclick=resetAllFilters;
-$("vreset").onclick=()=>{$("fit").checked=true;applyView();render();};
+$("vreset").onclick=()=>{$("fit").checked=true;for(const k of ["--plot-w","--plot-h","--split-w","--split-h"])$("ws").style.removeProperty(k);applyView();render();};
 
 // Theme toggle
 const THEMES=["auto","light","dark"];let theme="auto";try{theme=localStorage.getItem("theme")||"auto";}catch{}
